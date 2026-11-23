@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: currency-scheduled-conversion
+
+spec:
+  schedule: "0 9 * * 1-5"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+
+          containers:
+            - name: currency-calculator
+              image: currency-calculator:1.0
+              imagePullPolicy: IfNotPresent
+
+              args:
+                - "100"
+                - "EUR"
+                - "USD"

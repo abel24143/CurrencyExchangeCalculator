@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: currency-conversion
+
+spec:
+  backoffLimit: 1
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: currency-calculator
+          image: currency-calculator:1.0
+          imagePullPolicy: IfNotPresent
+
+          args:
+            - "100"
+            - "EUR"
+            - "USD"
