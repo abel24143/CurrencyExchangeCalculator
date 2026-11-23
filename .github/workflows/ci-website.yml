@@ -1,0 +1,42 @@
+name: Currency Website CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  website-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t currency-calculator:1.0 .
+
+      - name: Run C and Docker tests
+        run: bash test.sh
+
+      - name: Start Python server
+        run: |
+          python3 server.py > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Wait for server
+        run: |
+          for i in {1..10}; do
+            if curl -s http://localhost:8000/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      - name: Run website tests
+        run: bash test-web.sh
