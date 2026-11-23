@@ -1,0 +1,15 @@
+# Compiled C/C++ files
+*.exe
+*.o
+*.out
+
+# Log files
+*.log
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Environment variables and local server files
+.env
+server.pid
