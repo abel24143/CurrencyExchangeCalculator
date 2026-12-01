@@ -2,7 +2,7 @@
 
 ## 1. Project Description
 
-The Currency Exchange Calculator is a C-based application that converts amounts between six different currencies through a command-line application or a web interface.
+The Currency Exchange Calculator is a C-based application that converts amounts between seven different currencies through a command-line application or a web interface.
 
 The project demonstrates the use of C, Docker, Kubernetes, Python, HTML, CSS, JavaScript, Git, GitHub, automated testing, and GitHub Actions.
 
@@ -18,6 +18,7 @@ The project demonstrates the use of C, Docker, Kubernetes, Python, HTML, CSS, Ja
 | British Pound | GBP | 0.84 |
 | Chinese Yuan | CNY | 7.80 |
 | Swiss Franc | CHF | 0.96 |
+| Ethiopian Birr | ETB | 179.452 |
 
 The Euro (EUR) is the base currency.
 
@@ -25,7 +26,9 @@ The Euro (EUR) is the base currency.
 
 `Converted Amount = (Amount / Source Rate) × Target Rate`
 
-Example: `100 EUR = 108.00 USD`
+Examples:
+- `100 EUR = 108.00 USD`
+- `1 EUR = 179.45 ETB`
 
 ## 3. Project Structure and File Descriptions
 
@@ -64,8 +67,8 @@ SDO_Project/
 | `Dockerfile` | Contains the instructions for building the currency calculator Docker image. |
 | `Job.yaml` | Defines a Kubernetes Job that runs an individual currency conversion task. |
 | `CronJob.yaml` | Defines a Kubernetes CronJob that runs conversion tasks on a schedule. |
-| `test.sh` | Tests the currency calculator running inside Docker. |
-| `test-web.sh` | Tests the website and its currency conversion functionality. |
+| `test.sh` | Tests the currency calculator running inside Docker, including ETB conversions. |
+| `test-web.sh` | Tests the website and its currency conversion functionality, including ETB conversions. |
 | `index.html` | Provides the frontend interface where users enter amounts and select currencies. |
 | `server.py` | Implements the Python backend that handles requests from the website. |
 | `README.md` | Documents the project, its structure, requirements, and instructions for running it. |
@@ -117,6 +120,12 @@ Run the application:
 docker run --rm currency-calculator:1.0 100 EUR USD
 ```
 
+Example ETB conversion:
+
+```bash
+docker run --rm currency-calculator:1.0 1 EUR ETB
+```
+
 ### Run the Website
 
 Start the Python server:
@@ -149,7 +158,7 @@ Start the Python server first, then run:
 bash test-web.sh
 ```
 
-The tests check currency conversions, website functionality, and invalid inputs.
+The tests check currency conversions, including ETB, website functionality, and invalid inputs.
 
 ## 8. Kubernetes
 

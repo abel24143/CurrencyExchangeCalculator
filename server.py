@@ -1,7 +1,12 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 import subprocess
+import math
 from pathlib import Path
+from urllib.parse import urlsplit
+
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 class CurrencyHandler(BaseHTTPRequestHandler):
@@ -18,8 +23,10 @@ class CurrencyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
 
-        if self.path == "/":
-            html = Path("index.html").read_bytes()
+        path = urlsplit(self.path).path
+
+        if path == "/":
+            html = (BASE_DIR / "index.html").read_bytes()
 
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
@@ -33,7 +40,9 @@ class CurrencyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
 
-        if self.path != "/convert":
+        path = urlsplit(self.path).path
+
+        if path != "/convert":
             self.send_json(404, {"error": "Invalid endpoint"})
             return
 
@@ -45,8 +54,8 @@ class CurrencyHandler(BaseHTTPRequestHandler):
             source = str(data["from"]).upper()
             target = str(data["to"]).upper()
 
-            if amount <= 0:
-                raise ValueError("Amount must be positive")
+            if not math.isfinite(amount) or amount <= 0:
+                raise ValueError("Amount must be a positive number")
 
             if not all(c.isalpha() for c in source + target):
                 raise ValueError("Invalid currency code")

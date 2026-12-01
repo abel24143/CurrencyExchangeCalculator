@@ -16,10 +16,11 @@ Currency currencies[] = {
     {"JPY", 161.50},
     {"GBP", 0.84},
     {"CNY", 7.80},
-    {"CHF", 0.96}
+    {"CHF", 0.96},
+    {"ETB", 179.452}
 };
 
-#define CURRENCY_COUNT 6
+#define CURRENCY_COUNT 7
 
 void uppercase(char *text) {
     for (int i = 0; text[i] != '\0'; i++) {
