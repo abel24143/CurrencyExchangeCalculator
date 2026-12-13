@@ -13,3 +13,4 @@ __pycache__/
 # Environment variables and local server files
 .env
 server.pid
+currency.exe
