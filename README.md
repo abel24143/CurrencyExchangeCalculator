@@ -2,11 +2,11 @@
 
 ## 1. Project Description
 
-The Currency Exchange Calculator is a C-based application that converts amounts between seven different currencies through a command-line application or a web interface.
+The Global Currency Converter is a C-based application that allows users to convert an amount from one supported currency into another. I implemented the main conversion functionality in C and also developed a website that provides a graphical interface for performing conversions.
 
 The project demonstrates the use of C, Docker, Kubernetes, Python, HTML, CSS, JavaScript, Git, GitHub, automated testing, and GitHub Actions.
 
-**Note:** The application uses predefined exchange rates and does not retrieve live market rates.
+**Note:** The application uses predefined exchange rates and does not retrieve live market rates. Therefore, the displayed conversion results could be different from the actual market rates.
 
 ## 2. Supported Currencies
 
